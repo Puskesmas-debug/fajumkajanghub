@@ -1,0 +1,1187 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fajum Kajang - Official Hub</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', sans-serif;
+            background-color: #010103;
+            color: #ffffff;
+            overflow-x: hidden;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+        }
+
+        #spider-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 3;
+            pointer-events: none;
+        }
+
+        /* === UKURAN BADAN DIKEMBALIKAN RAKSASA JUMBO & KAKI DIJAMIN PALING PANJANG === */
+        #real-goliath {
+            position: absolute;
+            width: 750px;
+            height: 750px;
+            /* Efek bayangan jatuh pekat memberikan dimensi ketinggian dari kaca monitor */
+            filter: drop-shadow(45px 45px 25px rgba(0, 0, 0, 0.9));
+            transform-origin: center center;
+        }
+
+        .main-wrapper {
+            max-width: 95%;
+            width: 100%;
+            z-index: 10;
+            text-align: center;
+            margin-top: 80px;
+            transition: all 0.4s ease;
+        }
+
+        .section-box {
+            background: rgba(3, 3, 6, 0.96);
+            padding: 50px 40px;
+            border-radius: 20px;
+            border: 3px solid #8a6d4d;
+            box-shadow: 0 0 60px rgba(138, 109, 77, 0.25);
+            backdrop-filter: blur(20px);
+            user-select: none;
+            transition: all 0.4s ease;
+        }
+
+        .app-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 25px;
+            margin-top: 35px;
+            text-align: left;
+            width: 100%;
+        }
+
+        .app-card {
+            background: rgba(15, 15, 25, 0.7);
+            border: 1px solid #4a3b2c;
+            border-radius: 12px;
+            padding: 22px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(5px);
+            transition: all 0.3s ease;
+        }
+
+        .app-card:hover {
+            border-color: #00ffcc;
+            box-shadow: 0 0 20px rgba(0, 255, 204, 0.2);
+            transform: translateY(-3px);
+        }
+
+        h1 {
+            font-size: 4.5rem;
+            margin: 0;
+            color: #8a6d4d;
+            text-shadow: 0 0 25px rgba(138, 109, 77, 0.5);
+            letter-spacing: 4px;
+            font-weight: 900;
+        }
+
+        .subtitle {
+            color: #00ffcc;
+            font-weight: bold;
+            font-size: 1.8rem;
+            text-shadow: 0 0 15px #00ffcc;
+            margin-top: 10px;
+            margin-bottom: 30px;
+            letter-spacing: 2px;
+        }
+
+        p {
+            color: #cccccc;
+            line-height: 1.8;
+            font-size: 1.3rem;
+        }
+
+        /* === DESAIN NAVBAR PUTIH SIBER MELAYANG DI PALING ATAS LAYAR MONITOR === */
+        .cyber-navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 60px;
+            background: rgba(3, 3, 6, 0.85);
+            backdrop-filter: blur(15px);
+            border-bottom: 2px solid #8a6d4d;
+            z-index: 10000;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 40px;
+            box-sizing: border-box;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.5);
+        }
+
+        .nav-logo {
+            font-size: 1.3rem;
+            font-weight: 900;
+            color: #8a6d4d;
+            letter-spacing: 2px;
+            text-shadow: 0 0 10px rgba(138, 109, 77, 0.3);
+        }
+
+        .nav-menu-box {
+            display: flex;
+            gap: 20px;
+        }
+
+        .nav-btn {
+            background: transparent;
+            border: 1px solid #4a3b2c;
+            color: #ffffff;
+            padding: 8px 20px;
+            font-size: 0.9rem;
+            font-weight: bold;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .nav-btn:hover {
+            background: #8a6d4d;
+            color: #ffffff;
+            box-shadow: 0 0 15px #8a6d4d;
+            transform: translateY(-1px);
+        }
+
+        .nav-btn.active {
+            background: #00ffcc;
+            color: #010103;
+            border-color: #00ffcc;
+            box-shadow: 0 0 15px #00ffcc;
+        }
+
+        /* === PANEL PROFIL PEMILIK (BERGESER KE SAMPING KIRI LAYAR MONITOR REKUES ABANG) === */
+        .profile-drawer {
+            position: fixed;
+            top: 60px;
+            left: -350px;
+            width: 320px;
+            height: calc(100vh - 60px);
+            background: rgba(10, 10, 18, 0.88);
+            backdrop-filter: blur(20px);
+            border-right: 2px solid #8a6d4d;
+            z-index: 10000;
+            padding: 30px 20px;
+            box-sizing: border-box;
+            transition: left 0.4s cubic-bezier(0.1, 0.9, 0.2, 1);
+            color: #ffffff;
+            text-align: center;
+            box-shadow: 10px 0 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .profile-drawer.open {
+            left: 0;
+        }
+
+        .profile-img {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            border: 2px solid #00ffcc;
+            box-shadow: 0 0 15px #00ffcc;
+            margin-bottom: 15px;
+            display: block;
+            margin-left: auto;
+            margin-right: auto;
+            object-fit: cover;
+            background: transparent;
+        }
+
+        /* Gaya dekorasi untuk tombol titik 3 panjang hamburger */
+        .hamburger-btn {
+            background: transparent;
+            border: none;
+            color: #8a6d4d;
+            font-size: 1.6rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            padding: 0 5px;
+            transition: all 0.2s;
+            user-select: none;
+        }
+
+        .hamburger-btn:hover {
+            color: #00ffcc;
+            text-shadow: 0 0 10px #00ffcc;
+            transform: scale(1.05);
+        }
+        .btn-download {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 10px 20px;
+    background: #00ffcc;
+    color: #010103;
+    font-weight: bold;
+    text-decoration: none;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    letter-spacing: 1px;
+    transition: all 0.25s ease;
+    cursor: pointer;
+}
+
+.btn-download:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 15px rgba(0, 255, 204, 0.6);
+    filter: brightness(1.1);
+}
+.edu-layout-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 25px;
+    max-width: 1360px;
+    margin: 0 auto;
+}
+
+.edu-side-panel {
+    width: 210px;
+    position: sticky;
+    top: 90px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    flex-shrink: 0;
+}
+
+.edu-file-badge {
+    background: rgba(10, 12, 18, 0.85);
+    border: 1px solid rgba(0, 255, 204, 0.3);
+    border-radius: 10px;
+    padding: 16px 12px;
+    text-align: center;
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.7);
+    transition: transform 0.25s ease, border-color 0.25s ease;
+    cursor: pointer;
+}
+
+.edu-file-badge:hover {
+    transform: translateY(-4px);
+    border-color: #00ffcc;
+    box-shadow: 0 0 18px rgba(0, 255, 204, 0.35);
+}
+
+.edu-file-icon {
+    width: 54px;
+    height: 54px;
+    margin: 0 auto 10px auto;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 1.2rem;
+    letter-spacing: 1px;
+}
+
+.edu-center-articles {
+    flex: 1;
+    max-width: 820px;
+}
+
+@media (max-width: 1050px) {
+    .edu-side-panel {
+        display: none;
+    }
+}
+
+    </style>
+    <link rel="stylesheet" href="https://cloudflare.com">
+</head>
+
+<body>
+    <!-- === NAVBAR ATAS: DIISI TOMBOL TITIK 3 PANJANG INTERAKTIF PADA LINGKARAN MERAH REKUES ABANG === -->
+    <div class="cyber-navbar">
+        <div style="display: flex; align-items: center; gap: 15px;">
+            <!-- Tombol Titik 3 Panjang (Hamburger Menu) Pembuka Profil -->
+            <button class="hamburger-btn" onclick="toggleProfile()">☰</button>
+            <div class="nav-logo" style="cursor: pointer; display: flex; align-items: center;"
+                onclick="changeTab('home')"><img src="fajumkajangg.PNG"
+                    style="width: 28px; height: 28px; vertical-align: middle; margin-right: 10px; filter: drop-shadow(0 0 8px #00ffcc);">FAJUM
+                KAJANG HUB</div>
+        </div>
+        <div class="nav-menu-box">
+            <button id="btn-home" class="nav-btn active" onclick="changeTab('home')">HOME PORTAL</button>
+            <button id="btn-apps" class="nav-btn" onclick="changeTab('apps')">BERITA MUSIK</button>
+            <button id="btn-os" class="nav-btn" onclick="changeTab('os')">SOLUSI LAPTOP</button>
+            <button id="btn-edu" class="nav-btn" onclick="changeTab('edu')">TUTORIAL & EDUKASI</button>
+        </div>
+    </div>
+
+    <!-- === WADAH PROFIL PEMILIK (SUKSES BERGESER KELUAR DARI SAMPING KIRI LAYAR MONITOR) === -->
+    <div id="user-profile-drawer" class="profile-drawer">
+        <!-- === KUNCI MATI FOTO PROFIL: Nama disamakan persis tanpa spasi dan menggunakan .JPG huruf besar === -->
+        <!-- === ENGINE BYPASS MULTI-FORMAT: Otomatis melacak format jpeg, jpg, atau png asli di folder public === -->
+        <img src="/fajumkajang.jpeg" alt="Fajum Kajang"
+            style="display: block !important; margin: 0 auto 15px auto !important; width: 110px !important; height: 110px !important; border-radius: 50%; border: 3px solid #00ffcc; box-shadow: 0 0 15px #00ffcc; object-fit: cover;">
+        <p
+            style="color: #00ffcc; font-size: 0.85rem; margin: 0 0 20px 0; font-weight: bold; font-family: 'Segoe UI', sans-serif;">
+            GOLIATH MUSIC PRODUCER</p>
+        <!-- === TOMBOL LINK LOGO SOSMED ASLI NEON === -->
+        <!-- TOMBOL LINK LOGO SOSMED TEKS KLASIK ANTI-GAGAL -->
+        <div style="display: flex; justify-content: center; gap: 12px; margin: 12px 0 16px 0;">
+            <!-- LINK YOUTUBE -->
+            <a href="https://youtube.com" target="_blank" title="YouTube Fajum Kajang"
+                style="color: #ff0000; font-size: 1rem; font-weight: bold; text-decoration: none; padding: 6px 14px; border: 1px solid #ff0000; border-radius: 6px; box-shadow: 0 0 10px rgba(255, 0, 0, 0.35);">
+                YT
+            </a>
+            <!-- LINK FACEBOOK -->
+            <a href="https://facebook.com" target="_blank" title="Facebook Fajum Kajang"
+                style="color: #1877f2; font-size: 1rem; font-weight: bold; text-decoration: none; padding: 6px 14px; border: 1px solid #1877f2; border-radius: 6px; box-shadow: 0 0 10px rgba(24, 119, 242, 0.35);">
+                FB
+            </a>
+            <!-- LINK INSTAGRAM -->
+            <a href="https://instagram.com" target="_blank" title="Instagram Fajum Kajang"
+                style="color: #e1306c; font-size: 1rem; font-weight: bold; text-decoration: none; padding: 6px 14px; border: 1px solid #e1306c; border-radius: 6px; box-shadow: 0 0 10px rgba(225, 48, 108, 0.35);">
+                IG
+            </a>
+        </div>
+
+        <!-- DESKRIPSI PROFIL DI BAWAH SOSMED DENGAN GAYA FONT CYBER -->
+        <div style="border-top: 1px solid rgba(0, 255, 204, 0.35); border-bottom: 1px solid rgba(0, 255, 204, 0.2); padding: 14px 10px; margin-top: 8px; text-align: center; background: rgba(0, 255, 204, 0.03); border-radius: 8px;">
+            <div style="font-family: 'Courier New', Consolas, monospace; font-size: 0.72rem; color: #00ffcc; letter-spacing: 2px; font-weight: bold; margin-bottom: 8px; text-transform: uppercase;">
+                ⚡ OFFICIAL CREATOR HUB ⚡
+            </div>
+            <p style="font-family: 'Trebuchet MS', 'Segoe UI', sans-serif; font-size: 0.86rem; color: #e2e8f0; line-height: 1.65; margin: 0; letter-spacing: 0.3px;">
+                Selamat datang di portal resmi <b style="color: #00ffcc; text-shadow: 0 0 8px rgba(0,255,204,0.4);">Fajum Kajang Hub</b>. Ruang edukasi kreatif seputar <span style="color: #ffcc00;">berita musik digital</span>, <span style="color: #00aaff;">solusi sistem laptop</span>, serta <span style="color: #ff4d6d;">tutorial produksi studio</span>.
+            </p>
+        </div>
+    </div>
+
+    <!-- KANVAS PAPAN TULIS: Tempat Menggambar Jaring Laba-laba Putih Tebal Interaktif Bergoyang -->
+    <canvas id="bg-animation"
+        style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 2; pointer-events: none;"></canvas>
+    <div id="spider-container">
+        <!-- GRAPHIC VECTOR LOKAL: Dikembalikan ke ViewBox Asli 0 0 100 100 Agar Badan Kembali Montok Gede -->
+        <svg id="real-goliath" viewBox="0 0 100 100">
+            <!-- Pemetaan Tekstur Degradasi Bulu Cokelat Tarantula Goliath Asli -->
+            <defs>
+                <radialGradient id="fur-gradient" cx="50%" cy="50%" r="50%" fx="40%" fy="40%">
+                    <stop offset="0%" stop-color="#7c5f43" />
+                    <stop offset="65%" stop-color="#4a3b2c" />
+                    <stop offset="100%" stop-color="#1f1610" />
+                </radialGradient>
+                <linearGradient id="leg-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#5c4731" />
+                    <stop offset="50%" stop-color="#4a3b2c" />
+                    <stop offset="100%" stop-color="#18130e" />
+                </linearGradient>
+            </defs>
+
+            <!-- 8 Ruas Kaki Gahar Tebal Berbulu - PANJANG MAKSIMAL & CAKAR MERUNCING -->
+            <g stroke="url(#leg-gradient)" stroke-linecap="round" stroke-linejoin="round" fill="none">
+                <!-- MURNI SISI KIRI (Mekar Panjang ke Kiri Luar Layar) -->
+                <path id="legL1" d="M44,40 Q15,-10 -25,-25" stroke-width="4.5" />
+                <path id="legL2" d="M42,46 Q5,25 -32,20" stroke-width="4.5" />
+                <path id="legL3" d="M42,52 Q-5,55 -30,85" stroke-width="4.2" />
+                <path id="legL4" d="M44,58 Q10,95 -12,125" stroke-width="4" />
+
+                <!-- MURNI SISI KANAN (Mekar Panjang ke Kanan Luar Layar) -->
+                <path id="legR1" d="M56,40 Q85,-10 125,-25" stroke-width="4.5" />
+                <path id="legR2" d="M58,46 Q95,25 132,20" stroke-width="4.5" />
+                <path id="legR3" d="M58,52 Q105,55 130,85" stroke-width="4.2" />
+                <path id="legR4" d="M56,58 Q90,95 112,125" stroke-width="4" />
+
+                <!-- Sepasang Kaki Depan Sensor Pendek (Pedipalpus) -->
+                <path id="pL" d="M46,30 Q35,12 28,10" stroke-width="3.5" />
+                <path id="pR" d="M54,30 Q65,12 72,10" stroke-width="3.5" />
+            </g>
+
+            <!-- ANATOMI BADAN FISIK UTAMA (DIJAMIN KEMBALI BESAR & TEGAP) -->
+            <g fill="url(#fur-gradient)">
+                <!-- Abdomen Belakang Bulat Montok Berbulu -->
+                <ellipse cx="50" cy="68" rx="16" ry="21" stroke="#30251a" stroke-width="0.8" />
+
+                <!-- Dada Depan (Cephalothorax) -->
+                <circle cx="50" cy="42" r="12.5" stroke="#30251a" stroke-width="0.8" />
+
+                <!-- MATA BERWARNA MERAH MENYALA (PREDATOR EYE) -->
+                <circle cx="47" cy="34" r="1.8" fill="#ff0033" stroke="#ffffff" stroke-width="0.3" />
+                <circle cx="53" cy="34" r="1.8" fill="#ff0033" stroke="#ffffff" stroke-width="0.3" />
+
+                <!-- Sepasang Taring Kait Induk Depan (Chelicerae) -->
+                <path d="M46,31 Q45,23 42,26 M54,31 Q55,23 58,26" stroke="#1f1610" stroke-width="4.5"
+                    stroke-linecap="round" />
+            </g>
+
+            <!-- Dua Ekor Spinneret Sutra Belakang -->
+            <path d="M46,88 L43,94 M54,88 L57,94" stroke="#30251a" stroke-width="1.8" stroke-linecap="round" />
+        </svg>
+    </div>
+    <!-- === ARCHITECTURE GERBANG UTAMA: MELEBAR PENUH 100% MONITOR SESUAI GARIS MERAH BESAR REKUES ABANG === -->
+    <div class="main-wrapper">
+        <div class="section-box">
+
+            <!-- HALAMAN 1: HOME PORTAL (TAMPILAN SOLID GAHAR AWAL) -->
+            <div id="page-home" class="cyber-page">
+                <h1 style="display: flex; align-items: center; justify-content: center; gap: 15px;"><img
+                        src="fajumkajangg.PNG"
+                        style="width: 70px; height: 70px; object-fit: contain; filter: drop-shadow(0 0 12px #00ffcc);">FAJUM
+                    KAJANG</h1>
+                <div class="subtitle">GOLIATH MUSIC PRODUCER</div>
+                <p>Selamat datang di portal resmi <b>Fajum Kajang Hub</b>. Platform interaktif siber profesional yang
+                    memadukan portofolio seni musisi dengan ruang distribusi perangkat lunak terenkripsi secara aman.
+                </p>
+            </div>
+
+            <!-- HALAMAN 2: APPLICATIONS DISTRO (MELEDAK TRANSPARAN FULL SATU LAYAR PENUH - BISA MUAT BANYAK APLIKASI) -->
+<!-- HALAMAN 2: BERITA MUSIK (BISA DIKLIK UNTUK BACA ARTIKEL PENUH) -->
+<div id="page-apps" class="cyber-page" style="display: none; opacity: 0; transition: opacity 0.4s ease-in-out;">
+    <h2 style="font-size: 2rem; color: #00ffcc; text-shadow: 0 0 15px rgba(0,255,204,0.4); margin-bottom: 5px;">
+        🎵 BERITA & INDUSTRI MUSIK DIGITAL
+    </h2>
+    <p style="font-size: 0.9rem; color: #ff0033; font-weight: bold; letter-spacing: 1px; margin-bottom: 25px;">
+        🔒 KLIK SALAH SATU BERITA DI BAWAH UNTUK MEMBACA ULASAN LENGKAP
+    </p>
+
+    <div class="app-grid">
+        <!-- BERITA 1 -->
+        <div class="app-card" onclick="openArticleModal('berita1')" style="text-align: left; cursor: pointer; transition: transform 0.25s, border-color 0.25s;">
+            <div>
+                <div class="app-title" style="color: #00ffcc;">🎙️ KEBANGKITAN MUSISI INDEPENDEN DAERAH DI ERA HOME STUDIO</div>
+                <div class="app-desc" style="line-height: 1.65;">
+                    Bagaimana produser dan musisi dari daerah kini mampu memproduksi rekaman berkualitas siaran langsung dari studio rumahan dan menembus pasar streaming global...
+                </div>
+            </div>
+            <div style="margin-top: 15px; color: #00ffcc; font-size: 0.8rem; font-weight: bold;">📖 KLIK BACA SELENGKAPNYA &rarr;</div>
+        </div>
+
+        <!-- BERITA 2 -->
+        <div class="app-card" onclick="openArticleModal('berita2')" style="text-align: left; cursor: pointer; transition: transform 0.25s, border-color 0.25s;">
+            <div>
+                <div class="app-title" style="color: #ffcc00;">🎧 STANDAR AUDIO LOSSLESS & SPATIAL SOUND DI PLATFORM STREAMING</div>
+                <div class="app-desc" style="line-height: 1.65;">
+                    Perubahan standar kualitas audio 24-bit/96kHz menuntut teknik mixing dan headroom mastering baru agar lagu tetap jernih di berbagai perangkat...
+                </div>
+            </div>
+            <div style="margin-top: 15px; color: #ffcc00; font-size: 0.8rem; font-weight: bold;">📖 KLIK BACA SELENGKAPNYA &rarr;</div>
+        </div>
+
+        <!-- BERITA 3 -->
+        <div class="app-card" onclick="openArticleModal('berita3')" style="text-align: left; cursor: pointer; transition: transform 0.25s, border-color 0.25s;">
+            <div>
+                <div class="app-title" style="color: #ff0033;">🎹 PERAN TEKNOLOGI AI DALAM PRODUKSI MUSIK & DESAIN COVER ALBUM</div>
+                <div class="app-desc" style="line-height: 1.65;">
+                    Pemanfaatan pemisahan trek vokal-instrumen (stem separation), pembersihan noise otomatis, hingga etika hak cipta di industri musik digital modern...
+                </div>
+            </div>
+            <div style="margin-top: 15px; color: #ff0033; font-size: 0.8rem; font-weight: bold;">📖 KLIK BACA SELENGKAPNYA &rarr;</div>
+        </div>
+    </div>
+</div>
+
+<!-- HALAMAN 3: SOLUSI SISTEM LAPTOP (BISA DIKLIK UNTUK PANDUAN LENGKAP) -->
+<div id="page-os" class="cyber-page" style="display: none; opacity: 0; transition: opacity 0.4s ease-in-out;">
+    <h2 style="font-size: 2rem; color: #ff0033; text-shadow: 0 0 15px rgba(255,0,51,0.4); margin-bottom: 5px;">
+        💻 SOLUSI SISTEM LAPTOP (NON-HARDWARE)
+    </h2>
+    <p style="font-size: 0.9rem; color: #b0b0b0; font-weight: bold; letter-spacing: 1px; margin-bottom: 25px;">
+        🛡️ KLIK MASALAH LAPTOP DI BAWAH UNTUK MEMBUKA PANDUAN LENGKAP LANGKAH DEMI LANGKAH
+    </p>
+
+    <div class="app-grid">
+        <!-- KARTU 1: BLUETOOTH HILANG -->
+        <div class="app-card" onclick="openArticleModal('laptop1')" style="text-align: left; cursor: pointer; transition: transform 0.25s, border-color 0.25s;">
+            <div>
+                <div class="app-title" style="color: #00ffcc;">🔵 BLUETOOTH HILANG DI WINDOWS 10/11</div>
+                <div class="app-desc" style="line-height: 1.65;">
+                    Tombol Bluetooth menghilang dari Action Center maupun Device Manager setelah update Windows atau mode tidur? Pelajari 5 metode perbaikan sistem dari Services hingga Power Flush...
+                </div>
+            </div>
+            <div style="margin-top: 15px; color: #00ffcc; font-size: 0.8rem; font-weight: bold;">📖 KLIK LIHAT PANDUAN LENGKAP &rarr;</div>
+        </div>
+
+        <!-- KARTU 2: JARINGAN / WI-FI LEMOT -->
+        <div class="app-card" onclick="openArticleModal('laptop2')" style="text-align: left; cursor: pointer; transition: transform 0.25s, border-color 0.25s;">
+            <div>
+                <div class="app-title" style="color: #ffffff;">📶 JARINGAN WI-FI LEMOT & SERING PUTUS</div>
+                <div class="app-desc" style="line-height: 1.65;">
+                    Sinyal Wi-Fi penuh tapi halaman web lambat dibuka atau sering muncul tanda seru kuning? Simak panduan lengkap pembersihan cache DNS, reset Winsock CMD, dan pengaturan bandwidth...
+                </div>
+            </div>
+            <div style="margin-top: 15px; color: #ffffff; font-size: 0.8rem; font-weight: bold;">📖 KLIK LIHAT PANDUAN LENGKAP &rarr;</div>
+        </div>
+
+        <!-- KARTU 3: LAPTOP BERAT TANPA INSTAL ULANG -->
+        <div class="app-card" onclick="openArticleModal('laptop3')" style="text-align: left; cursor: pointer; transition: transform 0.25s, border-color 0.25s;">
+            <div>
+                <div class="app-title" style="color: #ffcc00;">⚡ LAPTOP LEMOT & RAM PENUH</div>
+                <div class="app-desc" style="line-height: 1.65;">
+                    Laptop terasa berat saat booting atau membuka aplikasi studio tanpa kerusakan hardware? Ikuti panduan lengkap pembersihan registry cache, startup manager, dan optimasi layanan Windows...
+                </div>
+            </div>
+            <div style="margin-top: 15px; color: #ffcc00; font-size: 0.8rem; font-weight: bold;">📖 KLIK LIHAT PANDUAN LENGKAP &rarr;</div>
+        </div>
+    </div>
+</div>
+<!-- HALAMAN EDUKASI & TUTORIAL LENGKAP -->
+<div id="page-edu" class="cyber-page" style="display: none; opacity: 0; transition: opacity 0.4s ease-in-out; max-width: 100%; margin: 0 auto; text-align: left;">
+    <div style="text-align: center; margin-bottom: 40px;">
+        <h2 style="font-size: 2.2rem; color: #00ffcc; text-shadow: 0 0 15px rgba(0,255,204,0.4); margin-bottom: 8px;">
+            📚 STUDIO TUTORIAL & EDUKASI LENGKAP
+        </h2>
+        <p style="font-size: 1.05rem; color: #8a6d4d; font-weight: bold; letter-spacing: 1px;">
+            PANDUAN PRODUKSI AUDIO CUBASE, DESAIN GRAFIS, KEAMANAN FILE & INSTALASI WINDOWS
+        </p>
+    </div>
+    <div class="edu-layout-wrapper">
+        <!-- PANEL PINGGIR KIRI: LOGO CUBASE 12, CUBASE 10 & AUDIO ENCRYPTER -->
+        <aside class="edu-side-panel">
+            <!-- LOGO STEINBERG CUBASE 12 PRO -->
+            <div class="edu-file-badge" style="border-color: rgba(230, 0, 38, 0.45);" onclick="changeTab('apps')">
+                <div class="edu-file-icon" style="background: #14141c; border: 1px solid #e60026;">
+                    <svg width="34" height="34" viewBox="0 0 100 100" fill="none">
+                        <path d="M50 10L12 50L50 90L64 76L38 50L64 24L50 10Z" fill="#e60026"/>
+                        <circle cx="68" cy="50" r="14" fill="#e60026"/>
+                    </svg>
+                </div>
+                <div style="color: #ffffff; font-weight: bold; font-size: 0.9rem;">Rekaman Vokal</div>
+                <div style="color: #888; font-size: 0.75rem; margin-top: 4px;">Bebas Delay & Noise</div>
+            </div>
+
+            <!-- LOGO STEINBERG CUBASE 10 STUDIO -->
+            <div class="edu-file-badge" style="border-color: rgba(255, 165, 0, 0.45);" onclick="changeTab('apps')">
+                <div class="edu-file-icon" style="background: #14141c; border: 1px solid #ffa500;">
+                    <svg width="34" height="34" viewBox="0 0 100 100" fill="none">
+                        <path d="M50 10L12 50L50 90L64 76L38 50L64 24L50 10Z" fill="#ffa500"/>
+                        <circle cx="68" cy="50" r="14" fill="#ffa500"/>
+                    </svg>
+                </div>
+                <div style="color: #ffcc00; font-weight: bold; font-size: 0.9rem;">Mixing & Mastering</div>
+                <div style="color: #888; font-size: 0.75rem; margin-top: 4px;">Standar Audio Jernih</div>
+            </div>
+
+            <!-- LOGO AUDIO ENCRYPTER & VST DLL -->
+            <div class="edu-file-badge" style="border-color: rgba(0, 255, 204, 0.45);" onclick="changeTab('apps')">
+                <div class="edu-file-icon" style="background: #14141c; border: 1px solid #00ffcc;">
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#00ffcc" stroke-width="2">
+                        <rect x="4" y="11" width="16" height="10" rx="2"/>
+                        <path d="M8 11V7a4 4 0 0 1 8 0v4"/>
+                        <circle cx="12" cy="16" r="1.5" fill="#00ffcc"/>
+                    </svg>
+                </div>
+                <div style="color: #00ffcc; font-weight: bold; font-size: 0.9rem;">Solusi Bluetooth</div>
+                <div style="color: #888; font-size: 0.75rem; margin-top: 4px;">Windows 10 & 11</div>
+            </div>
+                        <!-- KOTAK SPONSOR SMARTLINK PINGGIR KIRI -->
+            <div style="background: rgba(10, 12, 18, 0.85); border: 1px dashed rgba(255, 204, 0, 0.45); border-radius: 10px; padding: 14px 10px; text-align: center;">
+                <div style="font-size: 0.6rem; color: #888; letter-spacing: 1px; margin-bottom: 6px;">SPONSORED OFFER</div>
+                <div style="color: #ffcc00; font-weight: bold; font-size: 0.85rem; margin-bottom: 10px;">🎁 Klaim Bonus & Tools Gratis</div>
+                <a href="https://asiafilm.org/4/87bfaafbfc429fddeedd2ae5a9182f02" target="_blank" rel="noopener noreferrer" style="display: inline-block; background: #ffcc00; color: #010103; font-weight: bold; font-size: 0.78rem; padding: 8px 14px; border-radius: 6px; text-decoration: none;">
+                    BUKA PENAWARAN
+                </a>
+            </div>
+        </aside>
+
+        <!-- KOLOM TENGAH: ARTIKEL 1 SAMPAI 8 -->
+        <div class="edu-center-articles">
+    <!-- ARTIKEL 1: CUBASE 12 PRO -->
+    <article class="app-card" style="margin-bottom: 30px; padding: 28px; text-align: left; border-left: 4px solid #00ffcc;">
+        <div style="font-size: 0.8rem; color: #00ffcc; margin-bottom: 6px; font-weight: bold;">KATEGORI: PRODUKSI MUSIK & DAW</div>
+        <h3 style="font-size: 1.5rem; color: #ffffff; margin: 0 0 15px 0;">1. Panduan Lengkap Setting Cubase 12 Pro untuk Rekaman Vokal Bebas Delay</h3>
+        <div class="app-desc" style="line-height: 1.8; font-size: 0.98rem; color: #d0d0d0;">
+            <p><b>Cubase 12 Pro</b> merupakan salah satu Digital Audio Workstation (DAW) paling andal untuk kebutuhan rekaman vokal, aransemen musik, hingga proses <i>mixing</i> dan <i>mastering</i> profesional. Namun, banyak pengguna pemula sering mengalami kendala suara terlambat (<i>latency</i>) atau bunyi pecah saat merekam.</p>
+            <p><b>Langkah Pengaturan Optimal:</b></p>
+            <ul style="padding-left: 20px; margin: 10px 0;">
+                <li><b>Pilih Driver ASIO yang Tepat:</b> Masuk ke menu <i>Studio &gt; Studio Setup &gt; Audio System</i>. Pilih driver ASIO bawaan <i>soundcard</i> eksternal Anda (atau gunakan <b>ASIO4ALL</b> jika memakai audio bawaan laptop).</li>
+                <li><b>Atur Buffer Size Sesuai Tahap Kerja:</b> Klik <i>Control Panel</i> pada pengaturan ASIO. Gunakan ukuran <b>128 atau 256 samples</b> saat proses rekaman vokal agar suara masuk secara langsung tanpa jeda. Saat masuk tahap <i>mixing</i> dengan banyak efek VST, naikkan ke <b>1024 samples</b> agar prosesor tidak terbebani.</li>
+                <li><b>Gunakan Track Mono untuk Vokal:</b> Selalu buat <i>Audio Track</i> bertipe <b>Mono</b> untuk mikrofon dan instrumen tunggal, serta aktifkan fitur <i>Direct Monitoring</i> jika tersedia pada perangkat audio Anda.</li>
+            </ul>
+        </div>
+    </article>
+
+    <!-- ARTIKEL 2: CUBASE 10 STUDIO -->
+    <article class="app-card" style="margin-bottom: 30px; padding: 28px; text-align: left; border-left: 4px solid #ffcc00;">
+        <div style="font-size: 0.8rem; color: #ffcc00; margin-bottom: 6px; font-weight: bold;">KATEGORI: KOMPATIBILITAS STUDIO</div>
+        <h3 style="font-size: 1.5rem; color: #ffffff; margin: 0 0 15px 0;">2. Keunggulan Cubase 10 Studio untuk PC/Laptop Spesifikasi Menengah</h3>
+        <div class="app-desc" style="line-height: 1.8; font-size: 0.98rem; color: #d0d0d0;">
+            <p>Tidak semua komputer studio harus menggunakan spesifikasi terbaru. <b>Cubase 10 Studio</b> menjadi pilihan favorit bagi produser musik yang mengutamakan stabilitas tinggi pada sistem Windows generasi sebelumnya maupun proyek lawas yang masih memakai plugin VST2.</p>
+            <p><b>Tips Menjaga Proyek Cubase 10 Tetap Ringan:</b></p>
+            <ul style="padding-left: 20px; margin: 10px 0;">
+                <li><b>Gunakan Fitur Freeze Track:</b> Jika Anda memakai instrumen virtual (VSTi) yang berat seperti Kontakt atau Omnisphere, klik ikon salju (<i>Freeze</i>) pada trek tersebut setelah selesai membuat nada agar beban RAM langsung turun drastis.</li>
+                <li><b>Rapikan Folder Proyek:</b> Selalu simpan setiap lagu dalam folder terpisah menggunakan opsi <i>Backup Project</i> agar file rekaman WAV tidak tercecer atau hilang saat proyek dipindahkan ke komputer lain.</li>
+            </ul>
+        </div>
+    </article>
+
+    <!-- ARTIKEL 3: AUDIO ENCRYPTER UTILITY -->
+    <article class="app-card" style="margin-bottom: 30px; padding: 28px; text-align: left; border-left: 4px solid #ff0033;">
+        <div style="font-size: 0.8rem; color: #ff0033; margin-bottom: 6px; font-weight: bold;">KATEGORI: KEAMANAN DATA & HAK CIPTA</div>
+        <h3 style="font-size: 1.5rem; color: #ffffff; margin: 0 0 15px 0;">3. Cara Mengamankan File Master Audio & Proyek Studio dengan Audio Encrypter</h3>
+        <div class="app-desc" style="line-height: 1.8; font-size: 0.98rem; color: #d0d0d0;">
+            <p>Dalam dunia produksi musik, file master rekaman (WAV/MP3) maupun paket aransemen mentah adalah aset berharga. Mengirimkan file mentah lewat internet tanpa perlindungan berisiko membuat karya disalahgunakan sebelum rilis resmi.</p>
+            <p><b>Cara Kerja Perlindungan File Studio:</b></p>
+            <ul style="padding-left: 20px; margin: 10px 0;">
+                <li><b>Enkripsi Sebelum Unggah:</b> Gunakan utilitas pengunci file untuk mengenkripsi folder proyek atau file master audio dengan kata sandi kuat sebelum diunggah ke penyimpanan awan (<i>cloud</i>).</li>
+                <li><b>Pisahkan Jalur Pengiriman Sandi:</b> Jangan pernah menuliskan kata sandi file di dalam kolom deskripsi link yang sama. Kirimkan kunci pembuka file secara terpisah hanya kepada klien atau rekan kolaborasi yang berhak.</li>
+            </ul>
+        </div>
+    </article>
+
+    <!-- ARTIKEL 4: ADOBE PHOTOSHOP 2024 -->
+    <article class="app-card" style="margin-bottom: 30px; padding: 28px; text-align: left; border-left: 4px solid #00aaff;">
+        <div style="font-size: 0.8rem; color: #00aaff; margin-bottom: 6px; font-weight: bold;">KATEGORI: DESAIN GRAFIS & COVER ART</div>
+        <h3 style="font-size: 1.5rem; color: #ffffff; margin: 0 0 15px 0;">4. Tips Membuat Cover Lagu & Thumbnail YouTube Profesional di Adobe Photoshop 2024</h3>
+        <div class="app-desc" style="line-height: 1.8; font-size: 0.98rem; color: #d0d0d0;">
+            <p>Selain kualitas audio, tampilan visual seperti sampul album (<i>cover art</i>) dan <i>thumbnail</i> video sangat menentukan daya tarik pendengar di platform digital. <b>Adobe Photoshop 2024</b> hadir dengan alat seleksi cerdas dan fitur pengisian generatif yang mempercepat proses penyuntingan foto.</p>
+            <p><b>Standar Ukuran & Pengaturan Warna yang Tepat:</b></p>
+            <ul style="padding-left: 20px; margin: 10px 0;">
+                <li><b>Cover Art Digital (Spotify/Apple Music):</b> Gunakan kanvas berbentuk persegi dengan resolusi minimal <b>3000 x 3000 piksel</b>, mode warna <b>RGB</b>, dan simpan dalam format JPG atau PNG berkualitas tinggi.</li>
+                <li><b>Thumbnail Video YouTube:</b> Gunakan ukuran <b>1920 x 1080 piksel (rasio 16:9)</b> dengan kontras teks yang tegas agar tetap mudah terbaca meskipun dilihat dari layar ponsel berukuran kecil.</li>
+                <li><b>Atur Scratch Disk:</b> Masuk ke <i>Edit &gt; Preferences &gt; Scratch Disks</i> dan centang drive dengan ruang kosong terbesar agar Photoshop tidak memunculkan peringatan memori penuh saat mengolah banyak layer.</li>
+            </ul>
+        </div>
+    </article>
+
+    <!-- ARTIKEL 5: WINDOWS 10/11 STUDIO & LITE -->
+    <article class="app-card" style="margin-bottom: 30px; padding: 28px; text-align: left; border-left: 4px solid #ffffff;">
+        <div style="font-size: 0.8rem; color: #ffffff; margin-bottom: 6px; font-weight: bold;">KATEGORI: SISTEM OPERASI & OPTIMASI PC</div>
+        <h3 style="font-size: 1.5rem; color: #ffffff; margin: 0 0 15px 0;">5. Panduan Instalasi & Optimasi Windows 10/11 Studio ISO agar Performa Maksimal</h3>
+        <div class="app-desc" style="line-height: 1.8; font-size: 0.98rem; color: #d0d0d0;">
+            <p>Memilih versi sistem operasi yang tepat sangat memengaruhi kelancaran perangkat lunak berat seperti DAW dan aplikasi desain. Paket <b>Windows 11 Pro Studio</b> dan <b>Windows 10 Pro Studio</b> dirancang untuk stabilitas perangkat keras modern, sementara <b>Windows 10 Lite</b> difokuskan untuk mempercepat laptop berspesifikasi rendah dengan memangkas layanan latar belakang yang tidak perlu.</p>
+            <p><b>Langkah Persiapan & Instalasi Bersih (Clean Install):</b></p>
+            <ul style="padding-left: 20px; margin: 10px 0;">
+                <li><b>Siapkan Flashdisk Bootable:</b> Siapkan flashdisk minimal 8 GB (atau 16 GB untuk Windows 11), lalu gunakan aplikasi <b>Rufus</b> untuk membakar file <code>.iso</code> ke flashdisk sesuai skema partisi hardisk Anda (<b>GPT</b> untuk UEFI atau <b>MBR</b> untuk Legacy BIOS).</li>
+                <li><b>Cadangkan Data Penting:</b> Pindahkan seluruh file penting dari partisi sistem (Drive C) ke partisi lain atau hardisk eksternal sebelum memulai proses format dan instalasi ulang.</li>
+                <li><b>Aktifkan Mode High Performance:</b> Setelah Windows terpasang, buka <i>Control Panel &gt; Power Options</i> dan pilih <b>High Performance</b> agar kecepatan prosesor tidak diturunkan secara otomatis saat sedang menjalankan proyek audio maupun rendering.</li>
+            </ul>
+        </div>
+    </article>
+        <!-- ARTIKEL 6: MIXING & MASTERING DASAR -->
+    <article class="app-card" style="margin-bottom: 30px; padding: 28px; text-align: left; border-left: 4px solid #00ffcc;">
+        <div style="font-size: 0.8rem; color: #00ffcc; margin-bottom: 6px; font-weight: bold;">KATEGORI: TEKNIK AUDIO & MIXING</div>
+        <h3 style="font-size: 1.5rem; color: #ffffff; margin: 0 0 15px 0;">6. Teknik Dasar Mixing & Mastering Vokal agar Terdengar Jernih Seperti Studio</h3>
+        <div class="app-desc" style="line-height: 1.8; font-size: 0.98rem; color: #d0d0d0;">
+            <p>Rekaman vokal yang bagus membutuhkan proses pengolahan frekuensi dan dinamika yang tepat agar tidak tenggelam oleh suara instrumen musik. Proses ini dikenal sebagai <i>mixing</i> dan <i>mastering</i>.</p>
+            <p><b>Urutan Efek Dasar pada Channel Vokal:</b></p>
+            <ul style="padding-left: 20px; margin: 10px 0;">
+                <li><b>Equalizer (EQ) High-Pass Filter:</b> Potong frekuensi rendah di bawah <b>80 Hz – 100 Hz</b> untuk menghilangkan suara gemuruh angin, AC, atau getaran meja mikrofon.</li>
+                <li><b>Compressor:</b> Gunakan rasio sekitar <b>3:1 atau 4:1</b> untuk meratakan perbedaan volume antara suara nyanyian yang pelan dan nada tinggi yang keras.</li>
+                <li><b>De-Esser:</b> Kurangi bunyi desis tajam pada huruf "S" dan "T" di kisaran frekuensi <b>5 kHz – 8 kHz</b> agar vokal terdengar lembut di telinga.</li>
+                <li><b>Reverb & Delay (Send Track):</b> Gunakan efek ruang secara tipis melalui jalur <i>FX Channel</i> agar vokal menyatu alami dengan iringan musik tanpa terdengar seperti berada di dalam kamar mandi.</li>
+            </ul>
+        </div>
+    </article>
+
+    <!-- ARTIKEL 7: KEAMANAN PC STUDIO -->
+    <article class="app-card" style="margin-bottom: 30px; padding: 28px; text-align: left; border-left: 4px solid #ff0033;">
+        <div style="font-size: 0.8rem; color: #ff0033; margin-bottom: 6px; font-weight: bold;">KATEGORI: KEAMANAN SIBER & PC</div>
+        <h3 style="font-size: 1.5rem; color: #ffffff; margin: 0 0 15px 0;">7. Tips Menjaga PC Produksi Tetap Aman dari Virus, Ransomware & File Rusak</h3>
+        <div class="app-desc" style="line-height: 1.8; font-size: 0.98rem; color: #d0d0d0;">
+            <p>Komputer yang berisi proyek rekaman dan aset desain sangat rentan jika terinfeksi malware atau <i>ransomware</i> yang dapat mengunci seluruh file proyek Anda.</p>
+            <p><b>Kebiasaan Wajib Pengguna PC Studio:</b></p>
+            <ul style="padding-left: 20px; margin: 10px 0;">
+                <li><b>Periksa Ekstensi File Sebelum Membuka:</b> Pastikan file arsip atau instalasi memiliki ukuran yang masuk akal dan format yang sesuai (<code>.zip</code>, <code>.rar</code>, <code>.iso</code>, atau <code>.exe</code> resmi).</li>
+                <li><b>Gunakan Partisi Terpisah untuk Data Proyek:</b> Jangan pernah menyimpan file proyek rekaman atau desain di <b>Drive C (Desktop/Documents)</b>. Simpan di <b>Drive D</b> atau hardisk eksternal agar data tetap aman jika sewaktu-waktu Windows perlu diinstal ulang.</li>
+                <li><b>Rutin Backup ke Cloud:</b> Unggah salinan proyek yang sudah selesai ke penyimpanan awan terenkripsi sebagai cadangan darurat.</li>
+            </ul>
+        </div>
+    </article>
+
+    <!-- ARTIKEL 8: REKOMENDASI SPESIFIKASI PC -->
+    <article class="app-card" style="margin-bottom: 30px; padding: 28px; text-align: left; border-left: 4px solid #ffcc00;">
+        <div style="font-size: 0.8rem; color: #ffcc00; margin-bottom: 6px; font-weight: bold;">KATEGORI: HARDWARE & PERANGKAT KERAS</div>
+        <h3 style="font-size: 1.5rem; color: #ffffff; margin: 0 0 15px 0;">8. Panduan Memilih Spesifikasi PC/Laptop Ideal untuk Produksi Musik & Desain</h3>
+        <div class="app-desc" style="line-height: 1.8; font-size: 0.98rem; color: #d0d0d0;">
+            <p>Menjalankan Cubase dengan puluhan trek instrumen sekaligus membutuhkan keseimbangan antara kecepatan prosesor, kapasitas memori, dan kecepatan baca penyimpanan.</p>
+            <p><b>Komponen Utama yang Wajib Diprioritaskan:</b></p>
+            <ul style="padding-left: 20px; margin: 10px 0;">
+                <li><b>Prosesor (CPU):</b> Minimal <b>Intel Core i5 / AMD Ryzen 5</b> generasi modern dengan kecepatan <i>single-core</i> tinggi untuk memproses efek audio waktu nyata tanpa <i>drop-out</i>.</li>
+                <li><b>Memori (RAM):</b> Minimal <b>16 GB DDR4/DDR5</b> (atau 8 GB jika memakai Windows 10 Lite) agar sampel instrumen orkestra dan layer Photoshop terbuka mulus.</li>
+                <li><b>Penyimpanan (SSD NVMe):</b> Wajib menggunakan <b>SSD NVMe</b> untuk sistem operasi dan perpustakaan suara (<i>sample library</i>) agar waktu muat proyek berjalan dalam hitungan detik.</li>
+            </ul>
+        </div>
+    </article>
+            </div> <!-- Penutup .edu-center-articles -->
+
+        <!-- PANEL PINGGIR KANAN: LOGO PHOTOSHOP 2024, WINDOWS 11 & WINDOWS 10 -->
+        <aside class="edu-side-panel">
+            <!-- LOGO ADOBE PHOTOSHOP 2024 -->
+            <div class="edu-file-badge" style="border-color: rgba(49, 168, 255, 0.45);" onclick="changeTab('apps')">
+                <div class="edu-file-icon" style="background: #001e36; border: 2px solid #31a8ff; color: #31a8ff; font-family: sans-serif; font-size: 1.45rem;">
+                    Ps
+                </div>
+                <div style="color: #31a8ff; font-weight: bold; font-size: 0.9rem;">Desain Cover Lagu</div>
+                <div style="color: #888; font-size: 0.75rem; margin-top: 4px;">Artwork & Visual</div>
+            </div>
+
+            <!-- LOGO MICROSOFT WINDOWS 11 -->
+            <div class="edu-file-badge" style="border-color: rgba(0, 120, 212, 0.45);" onclick="changeTab('os')">
+                <div class="edu-file-icon" style="background: #14141c; border: 1px solid #0078d4;">
+                    <svg width="30" height="30" viewBox="0 0 88 88" fill="#0078d4">
+                        <path d="M0 0h41v41H0V0zm47 0h41v41H47V0zM0 47h41v41H0V47zm47 0h41v41H47V47z"/>
+                    </svg>
+                </div>
+                <div style="color: #4cc2ff; font-weight: bold; font-size: 0.9rem;">Perbaikan Wi-Fi</div>
+                <div style="color: #888; font-size: 0.75rem; margin-top: 4px;">Atasi Koneksi Lemot</div>
+            </div>
+
+            <!-- LOGO MICROSOFT WINDOWS 10 -->
+            <div class="edu-file-badge" style="border-color: rgba(0, 164, 239, 0.45);" onclick="changeTab('os')">
+                <div class="edu-file-icon" style="background: #14141c; border: 1px solid #00a4ef;">
+                    <svg width="30" height="30" viewBox="0 0 88 88" fill="#00a4ef">
+                        <path d="M0 12.4L35.7 7.6V42.1H0V12.4zm40.2-5.4L88 0V42.1H40.2V7zM0 46.1H35.7V80.6L0 75.8V46.1zm40.2 0H88V88L40.2 81.1V46.1z"/>
+                    </svg>
+                </div>
+                <div style="color: #ffffff; font-weight: bold; font-size: 0.9rem;">Optimasi Laptop</div>
+                <div style="color: #888; font-size: 0.75rem; margin-top: 4px;">Cepat Tanpa Instal Ulang</div>
+            </div>
+                        <!-- SLOT IKLAN PINGGIR KANAN (UKURAN 160x300 / 160x600) -->
+            <div style="background: rgba(10, 12, 18, 0.85); border: 1px dashed rgba(0, 255, 204, 0.35); border-radius: 10px; padding: 10px 5px; text-align: center;">
+                <div style="font-size: 0.6rem; color: #666; letter-spacing: 1px; margin-bottom: 6px;">ADVERTISEMENT</div>
+                
+                <!-- TEMPEL KODE SCRIPT IKLAN 160x300 ATAU 160x600 DARI ADSTERRA / MONETAG DI SINI -->
+            <script>
+  atOptions = {
+    'key' : 'e0e067bced0ffe8d50cfaab64ce38df9',
+    'format' : 'iframe',
+    'height' : 300,
+    'width' : 160,
+    'params' : {}
+  };
+</script>
+<script data-cfasync="false" src="https://bauval.org/22/e0e067bced0ffe8d50cfaab64ce38df9"></script>    
+            </div>
+        </aside>
+    </div> <!-- Penutup .edu-layout-wrapper -->
+</div>
+
+        <!-- ========================================== -->
+        <!-- ========================================== -->
+        <!-- HALAMAN 4: KOLOM KOMENTAR LOKAL INTERAKTIF -->
+        <!-- ========================================== -->
+        <div id="page-comments"
+            style="display: block !important; opacity: 1 !important; margin-top: 50px; padding: 25px; background: rgba(0,0,0,0.6); border: 2px solid #4a3b2c; border-radius: 8px; color: #ffffff; font-family: sans-serif; max-width: 800px; margin-left: auto; margin-right: auto; box-shadow: 0 0 20px rgba(0,0,0,0.5);">
+            <h2
+                style="font-size: 1.8rem; color: #ff0033; text-shadow: 0 0 15px rgba(255,0,51,0.4); margin-bottom: 20px; text-align: center;">
+                💬 DISKUSI & REQUEST FAJUM KAJANG HUB</h2>
+
+            <!-- Form Input Komentar -->
+            <div style="margin-bottom: 20px;">
+                <input type="text" id="comment-name" placeholder="Nama Abang..."
+                    style="width: 100%; padding: 10px; margin-bottom: 10px; background: #222; border: 1px solid #4a3b2c; color: white; border-radius: 4px; box-sizing: border-box;">
+                <textarea id="comment-text" rows="3" placeholder="Tulis komentar atau request aplikasi di sini..."
+                    style="width: 100%; padding: 10px; background: #222; border: 1px solid #4a3b2c; color: white; border-radius: 4px; box-sizing: border-box; resize: vertical;"></textarea>
+                <button onclick="tambahKomentarFajum()"
+                    style="margin-top: 10px; background: #ff0033; color: white; border: none; padding: 10px 20px; font-weight: bold; border-radius: 4px; cursor: pointer; width: 100%;">KIRIM
+                    KOMENTAR</button>
+            </div>
+
+            <!-- Wadah Menampilkan Daftar Komentar -->
+            <div id="fajum-comments-list" style="border-top: 1px solid #4a3b2c; padding-top: 15px;">
+                <div
+                    style="background: rgba(255,255,255,0.05); padding: 12px; border-radius: 4px; margin-bottom: 10px; border-left: 3px solid #ff0033;">
+                    <b style="color: #ff0033;">Admin Fajum Kajang</b> <span
+                        style="font-size: 0.8rem; color: #888;">(Barusan)</span>
+                    <p style="margin: 5px 0 0 0; font-size: 0.95rem;">Selamat datang di kolom komentar! Silakan
+                        tinggalkan ulasan atau request software di sini, Bang.</p>
+                </div>
+            </div>
+
+            <!-- Fungsi Logika Komentar -->
+            <script>
+                function tambahKomentarFajum() {
+                    var name = document.getElementById('comment-name').value.trim();
+                    var text = document.getElementById('comment-text').value.trim();
+                    if (name === "" || text === "") { alert("Nama dan komentar jangan dikosongkan ya Bang!"); return; }
+
+                    var list = document.getElementById('fajum-comments-list');
+                    var baru = document.createElement('div');
+                    baru.style.cssText = "background: rgba(255,255,255,0.05); padding: 12px; border-radius: 4px; margin-bottom: 10px; border-left: 3px solid #00ffcc;";
+
+                    var namaEl = document.createElement('b');
+                    namaEl.style.color = "#00ffcc";
+                    namaEl.textContent = name + " ";
+
+                    var waktuEl = document.createElement('span');
+                    waktuEl.style.cssText = "font-size: 0.8rem; color: #888;";
+                    waktuEl.textContent = "(Barusan)";
+
+                    var teksEl = document.createElement('p');
+                    teksEl.style.cssText = "margin: 5px 0 0 0; font-size: 0.95rem;";
+                    teksEl.textContent = text;
+
+                    baru.appendChild(namaEl);
+                    baru.appendChild(waktuEl);
+                    baru.appendChild(teksEl);
+
+                    list.insertBefore(baru, list.firstChild);
+                    document.getElementById('comment-name').value = "";
+                    document.getElementById('comment-text').value = "";
+                }
+            </script>
+        </div>
+
+        <script>
+
+            const spider = document.getElementById('real-goliath');
+
+            const legs = {
+                L1: document.getElementById('legL1'), L2: document.getElementById('legL2'),
+                L3: document.getElementById('legL3'), L4: document.getElementById('legL4'),
+                R1: document.getElementById('legR1'), R2: document.getElementById('legR2'),
+                R3: document.getElementById('legR3'), R4: document.getElementById('legR4'),
+                pL: document.getElementById('pL'), pR: document.getElementById('pR')
+            };
+
+            let currentX = window.innerWidth / 2;
+            let currentY = window.innerHeight / 2;
+            let targetX = currentX;
+            let targetY = currentY;
+            let angle = 0;
+            let stepCycle = 0;
+
+            window.addEventListener('mousemove', (e) => {
+                targetX = e.clientX;
+                targetY = e.clientY;
+            });
+
+            // VARIABLES UNTUK EFEK JARING BERGOYANG ELASTIS REALISTIS
+            let webVibration = 0;
+            let webMoveTime = 0;
+
+            // === ENGINE MENGGAMBAR JARING LABA-LABA PUTIH TEBAL INTERAKTIF MEMENUHI LAYAR ===
+            function drawFullWhiteWebs(isWalking) {
+                const canvasWeb = document.getElementById('bg-animation');
+                if (!canvasWeb) return;
+                const ctxWeb = canvasWeb.getContext('2d');
+
+                if (canvasWeb.width !== window.innerWidth || canvasWeb.height !== window.innerHeight) {
+                    canvasWeb.width = window.innerWidth;
+                    canvasWeb.height = window.innerHeight;
+                }
+
+                if (isWalking) {
+                    webMoveTime += 0.3;
+                    webVibration = Math.sin(webMoveTime) * 4.5;
+                } else {
+                    webVibration *= 0.92;
+                }
+
+                ctxWeb.clearRect(0, 0, canvasWeb.width, canvasWeb.height);
+                ctxWeb.strokeStyle = 'rgba(255, 255, 255, 0.15)';
+                ctxWeb.lineWidth = 1.8;
+                ctxWeb.lineJoin = 'round'; ctxWeb.lineCap = 'round';
+
+                let cx = canvasWeb.width / 2;
+                let cy = canvasWeb.height / 2;
+
+                for (let r = 60; r < Math.max(canvasWeb.width, canvasWeb.height); r += 60) {
+                    ctxWeb.beginPath();
+                    ctxWeb.arc(cx, cy, r + webVibration, 0, Math.PI * 2);
+                    ctxWeb.stroke();
+                }
+                for (let a = 0; a < 24; a++) {
+                    let angle = a * (Math.PI / 12);
+                    ctxWeb.beginPath(); ctxWeb.moveTo(cx, cy);
+                    ctxWeb.lineTo(cx + Math.cos(angle + webVibration * 0.001) * canvasWeb.width, cy + Math.sin(angle + webVibration * 0.001) * canvasWeb.width);
+                    ctxWeb.stroke();
+                }
+                for (let i = 40; i < 700; i += 50) {
+                    ctxWeb.beginPath(); ctxWeb.arc(0, 0, i + webVibration * 0.5, 0, Math.PI / 2); ctxWeb.stroke();
+                    ctxWeb.beginPath(); ctxWeb.arc(canvasWeb.width, 0, i + webVibration * 0.5, Math.PI / 2, Math.PI); ctxWeb.stroke();
+                    ctxWeb.beginPath(); ctxWeb.arc(0, canvasWeb.height, i + webVibration * 0.5, Math.PI * 1.5, 0); ctxWeb.stroke();
+                    ctxWeb.beginPath(); ctxWeb.arc(canvasWeb.width, canvasWeb.height, i + webVibration * 0.5, Math.PI, Math.PI * 1.5); ctxWeb.stroke();
+                }
+            }
+
+            function animateSpider() {
+                let dx = targetX - currentX;
+                let dy = targetY - currentY;
+                let distance = Math.hypot(dx, dy);
+                let isMoving = false;
+
+                if (distance > 10) {
+                    isMoving = true;
+                    currentX += dx * 0.045;
+                    currentY += dy * 0.045;
+
+                    let targetAngle = Math.atan2(dy, dx) + Math.PI / 2;
+                    let angleDiff = targetAngle - angle;
+                    angle += Math.atan2(Math.sin(angleDiff), Math.cos(angleDiff)) * 0.08;
+
+                    stepCycle += 0.2;
+                } else {
+                    stepCycle += 0.02;
+                }
+
+                // PENEMPATAN PEMICU YANG BENAR: Menyuplai status gerak murni ke fungsi jaring
+                drawFullWhiteWebs(isMoving);
+
+                let waveA = Math.sin(stepCycle) * (isMoving ? 24 : 1);
+                let waveB = Math.sin(stepCycle + Math.PI) * (isMoving ? 24 : 1);
+                let pSway = Math.sin(stepCycle * 0.5) * 4;
+
+                if (legs.L1 && legs.R2 && legs.L3 && legs.L4 && legs.R1 && legs.L2 && legs.R3 && legs.R4 && legs.pL && legs.pR) {
+                    legs.L1.setAttribute('d', `M44,40 Q15,${-10 + waveA} ${-25 + waveA},${-25 - waveA}`);
+                    legs.R2.setAttribute('d', `M58,46 Q95,${25 + waveA} ${132 - waveA},${20 + waveA}`);
+                    legs.L3.setAttribute('d', `M42,52 Q-5,${55 + waveA} ${-30 + waveA},${85 - waveA}`);
+                    legs.L4.setAttribute('d', `M44,58 Q10,${95 + waveA} ${-12 + waveA},${125 + waveA}`);
+
+                    legs.R1.setAttribute('d', `M56,40 Q85,${10 + waveB} ${125 - waveB},${-25 - waveB}`);
+                    legs.L2.setAttribute('d', `M42,46 Q5,${25 + waveB} ${-32 + waveB},${20 - waveB}`);
+                    legs.R3.setAttribute('d', `M58,52 Q105,${55 + waveB} ${130 - waveB},${85 + waveB}`);
+                    legs.R4.setAttribute('d', `M56,58 Q90,${95 + waveB} ${112 - waveB},${125 - waveB}`);
+
+                    legs.pL.setAttribute('d', `M46,30 Q30,${8 + pSway} ${18 + pSway},2`);
+                    legs.pR.setAttribute('d', `M54,30 Q70,${8 - pSway} ${82 - pSway},2`);
+                }
+
+                spider.style.left = (currentX - 225) + 'px';
+                spider.style.top = (currentY - 225) + 'px';
+
+                let walkSway = isMoving ? Math.sin(stepCycle) * 0.05 : 0;
+                spider.style.transform = `rotate(${angle + walkSway}rad)`;
+
+                requestAnimationFrame(animateSpider);
+            }
+            // ENGINE SAKELAR HALAMAN OTOMATIS BERGANTI TAMPILAN (ANTI-MOGOK / ANTI-LAG)
+            function changeTab(tabName) {
+                const buttons = ['home', 'apps', 'os', 'edu'];
+                const sectionBox = document.querySelector('.section-box');
+
+                // 1. Atur gaya tombol aktif menyala neon di navbar melayang atas Abang
+                buttons.forEach(name => {
+                    const btn = document.getElementById('btn-' + name);
+                    if (btn) {
+                        if (name === tabName) btn.classList.add('active');
+                        else btn.classList.remove('active');
+                    }
+                });
+
+                // 2. Efek Transparan Full: Jika masuk menu aplikasi/OS, kotak tengah otomatis menghilang murni
+                if (sectionBox) {
+                    if (tabName === 'home') {
+                        sectionBox.style.background = 'rgba(3, 3, 6, 0.96)';
+                        sectionBox.style.border = '3px solid #8a6d4d';
+                        sectionBox.style.boxShadow = '0 0 60px rgba(138, 109, 77, 0.25)';
+                    } else {
+                        sectionBox.style.background = 'transparent';
+                        sectionBox.style.borderColor = 'transparent';
+                        sectionBox.style.boxShadow = 'none';
+                    }
+                }
+
+                // 3. Proses membalik halaman konten deskripsi siber dalam secara smooth
+                buttons.forEach(name => {
+                    const page = document.getElementById('page-' + name);
+                    if (page) {
+                        if (name === tabName) {
+                            page.style.display = 'block';
+                            setTimeout(() => { page.style.opacity = '1'; }, 20);
+                        } else {
+                            page.style.opacity = '0';
+                            page.style.display = 'none';
+                        }
+                    }
+                });
+            }
+
+            // FUNGSI BUKA-TUTUP PANEL PROFIL SAMPING SEBAGIAN (ANTI-MOGOK)
+            function toggleProfile() {
+                const drawer = document.getElementById('user-profile-drawer');
+                if (drawer) {
+                    drawer.classList.toggle('open');
+                }
+            }
+
+            // MEMICU ANIMASI PERTAMA KALI SAAT WEB SIAP
+            if (spider) {
+                animateSpider();
+            }
+        </script>
+<!-- JENDELA POPUP BACA ARTIKEL & PANDUAN LENGKAP -->
+<div id="cyber-article-modal" onclick="if(event.target === this) closeArticleModal()" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(1, 2, 6, 0.92); backdrop-filter: blur(8px); z-index: 9999; overflow-y: auto; padding: 30px 15px;">
+    <div style="max-width: 820px; margin: 20px auto; background: #0a0c12; border: 1px solid #00ffcc; border-radius: 12px; padding: 30px; box-shadow: 0 0 35px rgba(0, 255, 204, 0.25); position: relative; text-align: left;">
+        <button onclick="closeArticleModal()" style="position: sticky; top: 0; float: right; background: #ff0033; color: #fff; border: none; padding: 8px 16px; border-radius: 6px; font-weight: bold; cursor: pointer; letter-spacing: 1px;">
+            ✖ TUTUP PANDUAN
+        </button>
+        <div id="modal-article-tag" style="font-size: 0.78rem; color: #00ffcc; font-weight: bold; letter-spacing: 1px; margin-bottom: 8px;"></div>
+        <h2 id="modal-article-title" style="font-size: 1.65rem; color: #ffffff; margin: 0 0 18px 0; line-height: 1.35; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 15px;"></h2>
+        <div id="modal-article-body" style="color: #d8d8d8; font-size: 0.98rem; line-height: 1.85;"></div>
+        <div style="margin-top: 30px; padding-top: 15px; border-top: 1px dashed rgba(0,255,204,0.3); text-align: right;">
+            <button onclick="closeArticleModal()" style="background: #00ffcc; color: #010103; border: none; padding: 10px 22px; border-radius: 6px; font-weight: bold; cursor: pointer;">
+                &larr; KEMBALI KE DAFTAR MENU
+            </button>
+        </div>
+    </div>
+</div>
+
+<script>
+const fullArticlesData = {
+    'laptop1': {
+        tag: 'SOLUSI SISTEM WINDOWS • KONEKTIVITAS NIRKABEL',
+        title: '🔵 Panduan Lengkap Memunculkan Ikon & Fitur Bluetooth yang Hilang di Windows 10 & Windows 11',
+        body: `
+            <p>Masalah tombol <b>Bluetooth</b> yang tiba-tiba lenyap dari panel <i>Quick Settings / Action Center</i> maupun <i>Device Manager</i> adalah salah satu kendala sistem paling umum pada laptop Windows. Kondisi ini <b>bukan berarti modul hardware Bluetooth rusak</b>, melainkan sering dipicu oleh pembaruan sistem (Windows Update), fitur penghemat daya otomatis, atau layanan latar belakang yang terhenti.</p>
+            
+            <h3 style="color: #00ffcc; margin-top: 22px;">Langkah 1: Mengaktifkan Kembali Bluetooth Support Service</h3>
+            <p>Windows memiliki layanan inti bernama <i>Bluetooth Support Service</i>. Jika layanan ini berhenti (Stopped), seluruh fungsi Bluetooth akan menghilang dari layar.</p>
+            <ul style="padding-left: 20px;">
+                <li>Tekan tombol <b>Windows + R</b> secara bersamaan pada keyboard untuk membuka jendela <i>Run</i>.</li>
+                <li>Ketik <b><code>services.msc</code></b> lalu tekan <b>Enter</b>.</li>
+                <li>Gulir ke bawah dan cari baris bernama <b>Bluetooth Support Service</b>.</li>
+                <li>Klik dua kali pada baris tersebut. Pada bagian <b>Startup type</b>, ubah dari <i>Manual/Disabled</i> menjadi <b>Automatic</b>.</li>
+                <li>Jika statusnya masih <i>Stopped</i>, klik tombol <b>Start</b>, lalu klik <b>Apply</b> dan <b>OK</b>.</li>
+            </ul>
+
+            <h3 style="color: #00ffcc; margin-top: 22px;">Langkah 2: Menampilkan Perangkat Tersembunyi di Device Manager</h3>
+            <p>Terkadang sistem menyembunyikan driver Bluetooth karena dianggap tidak aktif saat booting.</p>
+            <ul style="padding-left: 20px;">
+                <li>Klik kanan pada ikon <b>Start (Logo Windows)</b> di taskbar lalu pilih <b>Device Manager</b>.</li>
+                <li>Pada bilah menu atas jendela Device Manager, klik <b>View</b> &gt; centang <b>Show hidden devices</b>.</li>
+                <li>Cari dan klik tanda panah di samping kategori <b>Bluetooth</b> (atau periksa di bawah kategori <i>Network adapters</i> / <i>Universal Serial Bus controllers</i> jika ada ikon bertanda seru kuning).</li>
+                <li>Klik kanan pada driver Bluetooth utama (misalnya <i>Intel Wireless Bluetooth</i> atau <i>Realtek Bluetooth Adapter</i>) lalu pilih <b>Enable device</b>. Jika sudah aktif, pilih <b>Update driver &gt; Search automatically for drivers</b>.</li>
+            </ul>
+
+            <h3 style="color: #00ffcc; margin-top: 22px;">Langkah 3: Menonaktifkan Fitur Penghemat Daya USB/Bluetooth</h3>
+            <p>Windows sering mematikan daya ke modul Bluetooth secara otomatis untuk menghemat baterai, namun gagal menyalakannya kembali saat laptop bangun dari mode <i>Sleep</i>.</p>
+            <ul style="padding-left: 20px;">
+                <li>Di dalam <b>Device Manager</b>, klik kanan pada driver Bluetooth utama Anda lalu pilih <b>Properties</b>.</li>
+                <li>Buka tab <b>Power Management</b> di bagian atas.</li>
+                <li><b>Hapus centang</b> pada kotak <i>"Allow the computer to turn off this device to save power"</i>, lalu klik <b>OK</b>.</li>
+            </ul>
+
+            <h3 style="color: #00ffcc; margin-top: 22px;">Langkah 4: Melakukan Power Flush (Reset Kapasitor Sistem)</h3>
+            <p>Jika ketiga cara di atas belum memunculkan ikon Bluetooth, lakukan penyegaran daya sistem tanpa membongkar laptop:</p>
+            <ul style="padding-left: 20px;">
+                <li>Matikan laptop sepenuhnya melalui menu <b>Start &gt; Power &gt; Shut down</b> (jangan pilih Restart).</li>
+                <li>Cabut kabel charger serta seluruh perangkat yang menancap di port USB (mouse, flashdisk, soundcard).</li>
+                <li>Tahan tombol <b>Power</b> selama <b>15–20 detik</b> dalam kondisi laptop mati untuk membuang sisa muatan listrik statis yang mengunci modul nirkabel.</li>
+                <li>Nyalakan kembali laptop seperti biasa; modul Bluetooth akan dideteksi ulang oleh Windows secara otomatis.</li>
+            </ul>
+        `
+    },
+    'laptop2': {
+        tag: 'SOLUSI SISTEM WINDOWS • OPTIMASI JARINGAN & INTERNET',
+        title: '📶 Panduan Lengkap Mengatasi Jaringan Wi-Fi Laptop Lemot, Sering Putus, atau "No Internet"',
+        body: `
+            <p>Pernah mengalami koneksi Wi-Fi di HP terasa kencang, namun saat dipakai di laptop halaman web sangat lambat terbuka atau sering putus-nyambung? Hal ini umumnya terjadi karena penumpukan <b>Cache DNS</b>, konflik alamat IP lokal, atau proses latar belakang Windows yang menyedot seluruh bandwidth.</p>
+
+            <h3 style="color: #00ffcc; margin-top: 22px;">Langkah 1: Pembersihan Total Cache DNS & Reset Winsock via CMD</h3>
+            <p>Perintah jaringan melalui Command Prompt berfungsi membersihkan catatan jalur internet lama yang rusak di dalam sistem Windows.</p>
+            <ul style="padding-left: 20px;">
+                <li>Klik ikon pencarian Windows, ketik <b><code>cmd</code></b>, lalu klik kanan pada <b>Command Prompt</b> dan pilih <b>Run as administrator</b>.</li>
+                <li>Ketik perintah-perintah di bawah ini satu per satu dan tekan <b>Enter</b> setelah masing-masing baris:<br>
+                <code>ipconfig /flushdns</code> (membersihkan cache DNS lama)<br>
+                <code>ipconfig /release</code> (melepas alamat IP yang bentrok)<br>
+                <code>ipconfig /renew</code> (meminta jalur IP baru yang segar dari router)<br>
+                <code>netsh winsock reset</code> (mengatur ulang katalog jaringan Windows)</li>
+                <li>Setelah selesai, <b>Restart</b> laptop Anda.</li>
+            </ul>
+
+            <h3 style="color: #00ffcc; margin-top: 22px;">Langkah 2: Mengganti DNS Bawaan ke Server DNS Cepat & Stabil</h3>
+            <p>Server DNS bawaan operator terkadang mengalami keterlambatan saat menerjemahkan alamat situs. Mengubahnya ke DNS publik terbukti mempercepat respons browsing.</p>
+            <ul style="padding-left: 20px;">
+                <li>Tekan <b>Windows + R</b>, ketik <b><code>ncpa.cpl</code></b> lalu tekan <b>Enter</b>.</li>
+                <li>Klik kanan pada ikon <b>Wi-Fi</b> Anda dan pilih <b>Properties</b>.</li>
+                <li>Klik dua kali pada <b>Internet Protocol Version 4 (TCP/IPv4)</b>.</li>
+                <li>Pilih <b>Use the following DNS server addresses</b>, lalu isi:<br>
+                • Preferred DNS server: <b><code>8.8.8.8</code></b> (atau <code>1.1.1.1</code>)<br>
+                • Alternate DNS server: <b><code>8.8.4.4</code></b> (atau <code>1.0.0.1</code>)</li>
+                <li>Centang <i>Validate settings upon exit</i> lalu klik <b>OK</b>.</li>
+            </ul>
+
+            <h3 style="color: #00ffcc; margin-top: 22px;">Langkah 3: Menghentikan Penyedotan Bandwidth di Latar Belakang</h3>
+            <p>Windows secara diam-diam menggunakan koneksi internet Anda untuk mengunggah pembaruan sistem ke pengguna PC lain di internet.</p>
+            <ul style="padding-left: 20px;">
+                <li>Buka <b>Settings (Windows + I) &gt; Windows Update &gt; Advanced options &gt; Delivery Optimization</b>.</li>
+                <li>Geser tombol <b>Allow downloads from other PCs</b> ke posisi <b>Off</b>.</li>
+            </ul>
+        `
+    },
+    'laptop3': {
+        tag: 'SOLUSI SISTEM WINDOWS • PERFORMA & MEMORI',
+        title: '⚡ Panduan Lengkap Mempercepat Sistem Windows yang Lemot & RAM Penuh Tanpa Instal Ulang',
+        body: `
+            <p>Laptop yang terasa berat saat baru dinyalakan atau tersendat ketika membuka aplikasi audio dan browser tidak selalu membutuhkan instal ulang Windows. Dengan membersihkan tumpukan file sementara dan mengatur beban startup, responsivitas sistem dapat meningkat drastis.</p>
+
+            <h3 style="color: #ffcc00; margin-top: 22px;">Langkah 1: Mematikan Aplikasi Berat Saat Startup</h3>
+            <ul style="padding-left: 20px;">
+                <li>Tekan kombinasi <b>Ctrl + Shift + Esc</b> untuk membuka <b>Task Manager</b>.</li>
+                <li>Klik tab <b>Startup</b> (ikon speedometer di Windows 11).</li>
+                <li>Perhatikan aplikasi yang memiliki status <i>Enabled</i> dengan dampak <i>High</i> (seperti updater aplikasi pihak ketiga, chat client, atau launcher game yang tidak selalu dipakai).</li>
+                <li>Klik kanan pada aplikasi tersebut lalu pilih <b>Disable</b>.</li>
+            </ul>
+
+            <h3 style="color: #ffcc00; margin-top: 22px;">Langkah 2: Membersihkan File Sampah Sistem (Temp & Prefetch)</h3>
+            <ul style="padding-left: 20px;">
+                <li>Tekan <b>Windows + R</b>, ketik <b><code>%temp%</code></b> lalu tekan Enter.</li>
+                <li>Tekan <b>Ctrl + A</b> untuk memilih seluruh file sementara di folder tersebut, lalu tekan <b>Shift + Delete</b> (pilih <i>Skip</i> jika ada file yang sedang dipakai sistem).</li>
+                <li>Ulangi langkah yang sama dengan mengetik <b><code>temp</code></b> dan <b><code>prefetch</code></b> pada jendela <i>Run</i> (Windows + R).</li>
+            </ul>
+
+            <h3 style="color: #ffcc00; margin-top: 22px;">Langkah 3: Mengaktifkan Mode Performa Terbaik (Best Performance)</h3>
+            <ul style="padding-left: 20px;">
+                <li>Ketik <b><code>View advanced system settings</code></b> di kotak pencarian Windows lalu buka.</li>
+                <li>Pada bagian <b>Performance</b>, klik tombol <b>Settings...</b></li>
+                <li>Pilih <b>Adjust for best performance</b> (atau sisakan centang hanya pada <i>Smooth edges of screen fonts</i> agar tulisan tetap tajam), lalu klik <b>Apply &gt; OK</b>.</li>
+            </ul>
+        `
+    },
+    'berita1': {
+        tag: 'BERITA MUSIK • INDUSTRI KREATIF & HOME STUDIO',
+        title: '🎙️ Kebangkitan Musisi Independen Daerah di Era Distribusi Digital & Home Studio',
+        body: `
+            <p>Lanskap industri musik Indonesia mengalami pergeseran besar dalam beberapa tahun terakhir. Jika dahulu produksi rekaman berkualitas komersial hanya bisa dilakukan di studio rekaman besar dengan biaya puluhan juta rupiah, kini kemajuan perangkat lunak <i>Digital Audio Workstation (DAW)</i> telah memindahkan kekuatan produksi langsung ke kamar dan studio rumahan.</p>
+            <h3 style="color: #00ffcc; margin-top: 20px;">Peluang Besar Bagi Produser & Musisi Lokal</h3>
+            <p>Musisi dari berbagai daerah—termasuk kreator audio dari Sulawesi Selatan—kini memiliki akses yang setara untuk memadukan instrumen tradisional maupun aransemen modern dengan kualitas mixing yang jernih. Melalui agregator musik digital, satu karya lagu yang diproduksi secara independen dapat langsung tayang di puluhan platform streaming global dan menghasilkan royalti berkelanjutan.</p>
+            <p>Kunci utama keberhasilan di era ini terletak pada konsistensi kualitas audio, pemahaman dasar akustik ruangan sederhana, serta identitas visual karya yang kuat.</p>
+        `
+    },
+    'berita2': {
+        tag: 'TEKNOLOGI AUDIO • STANDAR STREAMING MODERN',
+        title: '🎧 Standar Audio Lossless & Spatial Sound Semakin Diminati Pendengar Musik Digital',
+        body: `
+            <p>Persaingan platform pemutar musik digital kini tidak lagi sekadar soal kelengkapan katalog lagu, melainkan juga kejernihan suara. Kehadiran format audio resolusi tinggi (<i>Lossless 24-bit/96kHz</i>) dan teknologi tata suara spasial menuntut para produser dan <i>audio engineer</i> untuk lebih disiplin dalam menjaga dinamika lagu.</p>
+            <h3 style="color: #ffcc00; margin-top: 20px;">Pentingnya Headroom Saat Proses Mixing & Mastering</h3>
+            <p>Kesalahan yang sering terjadi pada produksi modern adalah memaksakan volume (<i>loudness</i>) terlalu keras hingga mengorbankan dinamika instrumen. Dengan standar normalisasi volume (-14 LUFS) pada layanan streaming masa kini, lagu yang memiliki ruang napas (<i>headroom</i>) yang bersih justru akan terdengar jauh lebih bertenaga, lebar, dan tidak melelahkan telinga pendengar.</p>
+        `
+    },
+    'berita3': {
+        tag: 'INOVASI STUDIO • TEKNOLOGI AI & DESAIN VISUAL',
+        title: '🎹 Peran Teknologi AI dalam Produksi Musik & Desain Sampul Album Independen',
+        body: `
+            <p>Kecerdasan buatan (AI) kini hadir sebagai asisten teknis yang mempercepat alur kerja di dalam studio rekaman. Teknologi <i>stem separation</i> berbasis AI memungkinkan produser memisahkan trek vokal, drum, bas, dan melodi dari sebuah file audio stereo untuk keperluan remix maupun restorasi rekaman lama.</p>
+            <h3 style="color: #ff0033; margin-top: 20px;">Efisiensi Produksi Hingga Pembuatan Cover Art</h3>
+            <p>Selain membersihkan <i>noise</i> ruangan pada rekaman vokal secara presisi, integrasi fitur generatif pada perangkat lunak desain grafis juga membantu musisi independen merancang sampul rilisan (<i>cover art</i>) dengan estetika profesional dalam waktu singkat.</p>
+        `
+    }
+};
+
+function openArticleModal(articleKey) {
+    const data = fullArticlesData[articleKey];
+    if (!data) return;
+    document.getElementById('modal-article-tag').innerText = data.tag;
+    document.getElementById('modal-article-title').innerText = data.title;
+    document.getElementById('modal-article-body').innerHTML = data.body;
+    const modal = document.getElementById('cyber-article-modal');
+    modal.style.display = 'block';
+    document.body.style.overflow = 'hidden';
+}
+
+function closeArticleModal() {
+    document.getElementById('cyber-article-modal').style.display = 'none';
+    document.body.style.overflow = 'auto';
+}
+</script>
