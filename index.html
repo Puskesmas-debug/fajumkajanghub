@@ -910,14 +910,14 @@
 
                 if (distance > 10) {
                     isMoving = true;
-                    currentX += dx * 0.045;
-                    currentY += dy * 0.045;
+                    currentX += dx * 0.11;
+                    currentY += dy * 0.11;
 
                     let targetAngle = Math.atan2(dy, dx) + Math.PI / 2;
                     let angleDiff = targetAngle - angle;
-                    angle += Math.atan2(Math.sin(angleDiff), Math.cos(angleDiff)) * 0.08;
+                    angle += Math.atan2(Math.sin(angleDiff), Math.cos(angleDiff)) * 0.18;
 
-                    stepCycle += 0.2;
+                    stepCycle += 0.42;
                 } else {
                     stepCycle += 0.02;
                 }
