@@ -32,14 +32,13 @@
         }
 
         /* === UKURAN BADAN DIKEMBALIKAN RAKSASA JUMBO & KAKI DIJAMIN PALING PANJANG === */
-        #real-goliath {
-            position: absolute;
-            width: 750px;
-            height: 750px;
-            /* Efek bayangan jatuh pekat memberikan dimensi ketinggian dari kaca monitor */
-            filter: drop-shadow(45px 45px 25px rgba(0, 0, 0, 0.9));
-            transform-origin: center center;
-        }
+#real-goliath {
+    position: absolute;
+    width: 750px;
+    height: 750px;
+    will-change: transform;
+    transform-origin: center center;
+}
 
         .main-wrapper {
             max-width: 95%;
